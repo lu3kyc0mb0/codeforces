@@ -3,20 +3,22 @@
 using namespace std;
 void solve(){
     string a;
-    stack<char> s;
+    stack<char> s, ss;
     cin >> a;
-    for(char &c : a){
-        if(c=='[') c='(';
-        else if(c==']') c=')';
-    }
     for(ll i=0;i<a.size();i++){
-        if(a[i]=='(') s.push(a[i]);
+        if(a[i]=='(' || a[i]=='[') s.push(a[i]);
         else{
-            if(s.empty() || s.top()!='('){
+            if(s.empty()){
                 cout << "No\n";
                 return;
             }
-            s.pop();
+            if((a[i]==')' && s.top()=='(') || (a[i]==']' && s.top()=='[')){
+                s.pop();
+            }
+            else{
+                cout << "No\n";
+                return;
+            }
         }
     }
     cout << (s.empty() ? "Yes" : "No") << "\n";
