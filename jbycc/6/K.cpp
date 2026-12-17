@@ -10,23 +10,20 @@ int main(){
     s.push(-1);
     cin >> a;
     for(ll i=0;i<a.size();i++){
-        if(a[i]=='('){
+        if(a[i]=='(')
             s.push(i);
-        }
         else{
             s.pop();
-            if(s.empty()){
+            if(s.empty())
                 s.push(i);
-            }
             else{
                 cur=i-s.top();
                 if(cur>m){
                     m=cur;
                     c=1;
                 }
-                else if(cur==m){
+                else if(cur==m)
                     c++;
-                }
             }
         }
     }
