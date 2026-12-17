@@ -6,7 +6,7 @@ int main(){
     cin.tie(0);
     string a;
     ll m=0, cur=0, c=0;
-    stack<char> s;
+    stack<ll> s;
     s.push(-1);
     cin >> a;
     for(ll i=0;i<a.size();i++){
@@ -27,5 +27,6 @@ int main(){
             }
         }
     }
-    cout << m << " " << c << "\n"; 
+    if(m==0) c=1;
+    cout << m << " " << c << "\n";
 }
