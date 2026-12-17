@@ -3,7 +3,7 @@
 using namespace std;
 void solve(){
     string a;
-    stack<char> s, ss;
+    stack<char> s;
     cin >> a;
     for(ll i=0;i<a.size();i++){
         if(a[i]=='(' || a[i]=='[') s.push(a[i]);
