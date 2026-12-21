@@ -11,6 +11,23 @@ int main(){
         ll x,y;
         cin >> x >> y;
         if(x>y) swap(x,y);
-        e.push_back({{x,y},i});
+        e.push_back({{x,0},-1});
+        e.push_back({{y,2},-2});
     }
+    for(ll i=0;i<m;i++){
+        ll x;
+        cin >> x;
+        e.push_back({{x,1},i});
+    }
+    sort(e.begin(),e.end());
+    vector<ll> r(m);
+    ll cnt=0;
+    for(auto &ev : e){
+        ll t=ev.second;
+        if(t==-1) cnt++;
+        else if(t==-2) cnt--;
+        else r[t]=cnt;
+    }
+    for(ll i=0;i<m;i++) cout << r[i] << " ";
+    cout << "\n";
 }
